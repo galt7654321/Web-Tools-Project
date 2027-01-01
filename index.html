@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Webtools</title>
+  <meta name="description" content="Free webtools. No ads, no sign-up." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="home">
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true"></span>
+      Free Webtools
+    </a>
+  </header>
+
+  <main class="home-main">
+    <div class="hero">
+      <p class="eyebrow">Free. No ads. No sign-up.</p>
+      <h1>Find a tool.</h1>
+      <p class="hero-sub">Search for what you need, or pick a tool below.</p>
+
+      <div class="search-wrap">
+        <form id="tool-search-form" class="tool-search" role="search" autocomplete="off">
+          <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2" />
+            <path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+          <label class="sr-only" for="tool-search">Search tools</label>
+          <input
+            id="tool-search"
+            name="q"
+            type="search"
+            placeholder="Search tools, e.g. UV forecast"
+            aria-controls="tool-suggestions"
+            aria-expanded="false"
+            aria-autocomplete="list"
+            autofocus
+          />
+        </form>
+        <ul id="tool-suggestions" class="suggestions" role="listbox" aria-label="Tool suggestions" hidden></ul>
+      </div>
+
+      <section class="tool-list" aria-labelledby="tool-list-title">
+        <h2 id="tool-list-title" class="section-label">Tools <span id="tool-count" class="count"></span></h2>
+        <div id="tool-cards" class="cards"></div>
+        <p id="no-tools" class="empty" hidden>No tools match that search yet. More tools are coming.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <button type="button" class="about-link" id="about-open">About</button>
+  </footer>
+
+  <dialog id="about-dialog" class="about-dialog" aria-labelledby="about-title">
+    <h2 id="about-title">About</h2>
+    <p>free webtools. developer is a student, made this originally for money, but then i realized that it would actually help people out instead of taking ad revenue, LOL</p>
+    <form method="dialog">
+      <button class="btn btn-primary" type="submit">Close</button>
+    </form>
+  </dialog>
+
+  <script type="module" src="home.js"></script>
+  <script>
+    // Open the About dialog from links such as index.html#about (from the tool page footer).
+    if (location.hash === "#about") {
+      const dialog = document.getElementById("about-dialog");
+      if (typeof dialog.showModal === "function") dialog.showModal();
+      else dialog.setAttribute("open", "");
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UV Forecast · Free Webtools</title>
+  <meta name="description" content="Free UV index forecast for your location or any city. See the current UV level and the next days." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="tool-page">
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true"></span>
+      Free Webtools
+    </a>
+  </header>
+
+  <main class="tool-main">
+    <a class="back-link" href="index.html">&larr; All tools</a>
+
+    <div class="tool-head">
+      <h1>UV Forecast</h1>
+      <p>See the UV index where you are, or search for any place. UV index goes from 0 (low) to 11+ (extreme).</p>
+    </div>
+
+    <section class="panel" aria-label="Choose a location">
+      <div class="locate-row">
+        <button type="button" class="btn btn-sun" id="geo-btn">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z" />
+            <circle cx="12" cy="10" r="2.5" />
+          </svg>
+          <span id="geo-btn-text">Use my location</span>
+        </button>
+
+        <div class="place-search">
+          <form id="place-form" role="search" autocomplete="off">
+            <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2" />
+              <path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+            <label class="sr-only" for="place-input">Search for a city or place</label>
+            <input
+              id="place-input"
+              type="search"
+              placeholder="Or type a city, e.g. Honolulu"
+              aria-controls="place-suggestions"
+              aria-expanded="false"
+              aria-autocomplete="list"
+            />
+          </form>
+          <ul id="place-suggestions" class="suggestions" role="listbox" aria-label="Place suggestions" hidden></ul>
+        </div>
+      </div>
+
+      <p id="message" class="message" role="status" aria-live="polite" hidden></p>
+    </section>
+
+    <section id="result" aria-live="polite" hidden>
+      <div class="panel">
+        <p class="result-place" id="result-place"></p>
+        <p class="result-time" id="result-time"></p>
+
+        <div class="current-grid">
+          <div class="gauge" id="gauge">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <circle class="gauge-track" cx="60" cy="60" r="52" />
+              <circle class="gauge-fill" id="gauge-fill" cx="60" cy="60" r="52" />
+            </svg>
+            <div class="gauge-value">
+              <strong id="uv-now">–</strong>
+              <span>UV now</span>
+            </div>
+          </div>
+          <div class="current-info">
+            <span class="level" id="uv-level">–</span>
+            <h2 id="uv-headline">–</h2>
+            <p id="uv-advice"></p>
+            <div class="today-stats">
+              <span class="stat">Today's max: <strong id="today-max">–</strong></span>
+              <span class="stat">Peak time: <strong id="peak-time">–</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-wrap">
+          <h3>Today, hour by hour</h3>
+          <div class="chart" id="chart" role="img" aria-label="Hourly UV index for today"></div>
+          <div class="legend" id="legend"></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3 class="days-title">Next days</h3>
+        <div class="days" id="days"></div>
+      </div>
+    </section>
+
+    <p class="attribution">
+      UV data from <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. Free, no key needed.
+    </p>
+  </main>
+
+  <footer class="footer">
+    <a class="about-link" href="index.html#about">About</a>
+  </footer>
+
+  <script type="module" src="uv.js"></script>
+</body>
+</html>
