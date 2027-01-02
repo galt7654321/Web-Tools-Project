@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Suggest a Tool · Free Webtools</title>
+  <meta name="description" content="Have an idea for a free web tool? Send a suggestion, with an optional image." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="tool-page">
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true"></span>
+      Free Webtools
+    </a>
+  </header>
+
+  <main class="tool-main">
+    <a class="back-link" href="index.html">&larr; All tools</a>
+
+    <div class="tool-head">
+      <h1>Suggest a Tool</h1>
+      <p>Have an idea for a tool this site should have? Type it below. You can add an image too.</p>
+    </div>
+
+    <section class="panel" aria-label="Suggestion form">
+      <form id="suggest-form" class="form" novalidate>
+        <div class="field">
+          <label for="suggestion-input">Your suggestion</label>
+          <textarea
+            id="suggestion-input"
+            name="suggestion"
+            rows="5"
+            maxlength="1000"
+            placeholder="e.g. A pomodoro timer that works offline"
+            required
+          ></textarea>
+          <p class="field-hint">What should the tool do? Up to 1000 characters.</p>
+        </div>
+
+        <div class="field">
+          <span class="field-label">Image <span class="optional">(optional)</span></span>
+          <label class="upload-drop" id="upload-drop" for="suggestion-image">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 16V4" />
+              <path d="M7 9l5-5 5 5" />
+              <path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" />
+            </svg>
+            <span><strong>Choose an image</strong> or drop it here</span>
+            <small>PNG, JPG, GIF or WebP. Up to 5 MB.</small>
+          </label>
+          <input class="sr-only" id="suggestion-image" name="image" type="file" accept="image/png,image/jpeg,image/gif,image/webp" />
+
+          <div id="image-preview" class="image-preview" hidden>
+            <img id="preview-img" alt="Image to upload" />
+            <div class="preview-meta">
+              <span id="preview-name"></span>
+              <button type="button" id="image-remove" class="btn btn-small">Remove image</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-sun" id="submit-btn">Send suggestion</button>
+        </div>
+
+        <p id="form-message" class="message" role="status" aria-live="polite" hidden></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="about-link" href="index.html#about">About</a>
+  </footer>
+
+  <script type="module" src="suggest.js"></script>
+</body>
+</html>

@@ -8,6 +8,14 @@ export const tools = [
     icon: "sun",
     keywords: ["uv", "ultraviolet", "sun", "sunburn", "sun protection", "spf", "index", "weather", "forecast", "rays"],
   },
+  {
+    id: "suggest-tool",
+    name: "Suggest a Tool",
+    description: "Have an idea for a tool? Send a suggestion, with an optional image.",
+    href: "suggest.html",
+    icon: "bulb",
+    keywords: ["suggest", "suggestion", "idea", "request", "feedback", "wish", "request a tool", "upload", "image"],
+  },
 ];
 
 export function searchTools(query) {
